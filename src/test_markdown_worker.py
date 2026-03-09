@@ -1,5 +1,5 @@
 import unittest
-from markdown_worker import split_nodes_image, split_nodes_link, split_nodes_delimiter, extract_markdown_images, extract_markdown_links, text_to_textnodes
+from markdown_worker import markdown_to_blocks, split_nodes_image, split_nodes_link, split_nodes_delimiter, extract_markdown_images, extract_markdown_links, text_to_textnodes
 from textnode import TextNode, TextType
 
 class TestMarkDown(unittest.TestCase):
@@ -70,4 +70,23 @@ class TestMarkDown(unittest.TestCase):
             TextNode("obi wan image", TextType.IMAGE_TEXT, "https://i.imgur.com/fJRm4Vk.jpeg"),
             TextNode(" and a ", TextType.PLAIN_TEXT),
             TextNode("link", TextType.LINK_TEXT, "https://boot.dev")], nodes
+        )
+    def test_markdown_to_blocks(self):
+        md = """
+This is **bolded** paragraph
+
+This is another paragraph with _italic_ text and `code` here
+This is the same paragraph on a new line
+
+- This is a list
+- with items
+ """
+        blocks = markdown_to_blocks(md)
+        self.assertEqual(
+            blocks,
+            [
+                "This is **bolded** paragraph",
+                "This is another paragraph with _italic_ text and `code` here\nThis is the same paragraph on a new line",
+                "- This is a list\n- with items",
+            ],
         )
