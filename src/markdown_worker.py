@@ -4,7 +4,7 @@ import re
 def split_nodes_delimiter(old_nodes, delimiter, text_type):
     new_nodes = []
     for node in old_nodes:
-        if node.text_type != TextType.PLAIN_TEXT:
+        if node.text_type != TextType.TEXT:
             new_nodes.append(node)
             continue
         text_parts = node.text.split(delimiter)
@@ -13,7 +13,7 @@ def split_nodes_delimiter(old_nodes, delimiter, text_type):
             raise ValueError("Invalid number of parts")
         for i, part in enumerate(text_parts):
             if i % 2 == 0:
-                new_nodes.append(TextNode(part, TextType.PLAIN_TEXT))
+                new_nodes.append(TextNode(part, TextType.TEXT))
             else:
                 new_nodes.append(TextNode(part, text_type))
     return new_nodes
@@ -36,11 +36,11 @@ def split_nodes_image(old_nodes):
             alt_text, url = image
             parts = text.split(f"![{alt_text}]({url})", 1)
             if parts[0] != "":
-                extracted_images.append(TextNode(parts[0], TextType.PLAIN_TEXT))
-            extracted_images.append(TextNode(alt_text, TextType.IMAGE_TEXT, url))
+                extracted_images.append(TextNode(parts[0], TextType.TEXT))
+            extracted_images.append(TextNode(alt_text, TextType.IMAGE, url))
             text = parts[1]
         if text:
-            extracted_images.append(TextNode(text, TextType.PLAIN_TEXT))
+            extracted_images.append(TextNode(text, TextType.TEXT))
     return extracted_images
 
 def split_nodes_link(old_nodes):
@@ -56,18 +56,18 @@ def split_nodes_link(old_nodes):
             alt_text, url = link
             parts = text.split(f"[{alt_text}]({url})", 1)
             if parts[0] != "":
-                extracted_links.append(TextNode(parts[0], TextType.PLAIN_TEXT))
-            extracted_links.append(TextNode(alt_text, TextType.LINK_TEXT, url))
+                extracted_links.append(TextNode(parts[0], TextType.TEXT))
+            extracted_links.append(TextNode(alt_text, TextType.LINK, url))
             text = parts[1]
         if text:
-            extracted_links.append(TextNode(text, TextType.PLAIN_TEXT))
+            extracted_links.append(TextNode(text, TextType.TEXT))
     return extracted_links
 
 def text_to_textnodes(text):
-    node = TextNode(text, TextType.PLAIN_TEXT)
-    node = split_nodes_delimiter([node], "**", TextType.BOLD_TEXT)
-    node = split_nodes_delimiter(node, "_", TextType.ITALIC_TEXT)
-    node = split_nodes_delimiter(node, "`", TextType.CODE_TEXT)
+    node = TextNode(text, TextType.TEXT)
+    node = split_nodes_delimiter([node], "**", TextType.BOLD)
+    node = split_nodes_delimiter(node, "_", TextType.ITALIC)
+    node = split_nodes_delimiter(node, "`", TextType.CODE)
     node = split_nodes_image(node)
     node = split_nodes_link(node)
     return node

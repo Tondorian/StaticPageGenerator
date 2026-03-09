@@ -2,12 +2,12 @@ from enum import Enum
 from leafnode import LeafNode
 
 class TextType(Enum):
-    PLAIN_TEXT = "plain",
-    BOLD_TEXT = "bold",
-    ITALIC_TEXT = "italic",
-    CODE_TEXT = "code",
-    LINK_TEXT = "link",
-    IMAGE_TEXT = "image",
+    TEXT = "plain",
+    BOLD = "bold",
+    ITALIC = "italic",
+    CODE = "code",
+    LINK = "link",
+    IMAGE = "image",
 
 class TextNode:
     def __init__(self, text, text_type: TextType, url = None):
@@ -16,19 +16,19 @@ class TextNode:
         self.url = url
 
     def text_node_to_html_node(self):
-        if self.text_type == TextType.PLAIN_TEXT:
+        if self.text_type == TextType.TEXT:
             return LeafNode(None, self.text)
-        elif self.text_type == TextType.BOLD_TEXT:
+        elif self.text_type == TextType.BOLD:
             return LeafNode("b", self.text)
-        elif self.text_type == TextType.ITALIC_TEXT:
+        elif self.text_type == TextType.ITALIC:
             return LeafNode("i", self.text)
-        elif self.text_type == TextType.CODE_TEXT:
+        elif self.text_type == TextType.CODE:
             return LeafNode("code", self.text)
-        elif self.text_type == TextType.LINK_TEXT:
+        elif self.text_type == TextType.LINK:
             if self.url is None:
                 raise ValueError("URL must be provided for link text")
             return LeafNode("a", self.text, {"href": self.url})
-        elif self.text_type == TextType.IMAGE_TEXT:
+        elif self.text_type == TextType.IMAGE:
             if self.url is None:
                 raise ValueError("URL must be provided for image text")
             return LeafNode("img", None, {"src": self.url, "alt": self.text})
